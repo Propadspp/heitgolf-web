@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heit gólf | Við leggjum hita að fótum þér</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange: #e55a1c;
+      --orange-dark: #c44c16;
+      --dark: #1a1a1a;
+      --dark2: #2d2d2d;
+      --gray: #f5f5f5;
+      --text: #333;
+      --light: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #fff;
+      box-shadow: 0 2px 12px rgba(0,0,0,.1);
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo img { height: 42px; }
+
+    nav { display: flex; gap: 8px; align-items: center; }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 6px;
+      transition: background .2s, color .2s;
+    }
+
+    nav a:hover { background: var(--gray); color: var(--orange); }
+
+    nav .btn-nav {
+      background: var(--orange);
+      color: #fff !important;
+      border-radius: 6px;
+      padding: 9px 18px;
+    }
+
+    nav .btn-nav:hover { background: var(--orange-dark) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2020 60%, #3d1f0d 100%);
+      color: #fff;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('https://heitgolf.is/wp-content/uploads/2018/11/heitgolf-hero.jpg') center/cover no-repeat;
+      opacity: 0.35;
+    }
+
+    .hero-inner {
+      position: relative;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 6vw, 80px);
+      font-weight: 900;
+      line-height: 1.05;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 span { color: var(--orange); }
+
+    .hero p {
+      font-size: 20px;
+      color: rgba(255,255,255,.8);
+      max-width: 500px;
+      margin-bottom: 36px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--orange);
+      color: #fff;
+      padding: 14px 30px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+      transition: background .2s, transform .15s;
+    }
+
+    .btn:hover { background: var(--orange-dark); transform: translateY(-1px); }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 80px 24px; }
+
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .section-title {
+      font-size: clamp(26px, 3vw, 38px);
+      font-weight: 800;
+      margin-bottom: 16px;
+      color: var(--dark);
+    }
+
+    .section-sub {
+      font-size: 17px;
+      color: #555;
+      max-width: 660px;
+      margin-bottom: 48px;
+    }
+
+    /* ── ABOUT / SERVICES ── */
+    .about { background: #fff; }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .about-text h2 { font-size: 32px; font-weight: 800; margin-bottom: 16px; }
+    .about-text p { font-size: 16px; color: #555; margin-bottom: 16px; line-height: 1.75; }
+
+    .about-visual {
+      background: linear-gradient(135deg, #f0ece8, #e8ddd5);
+      border-radius: 16px;
+      height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+      color: var(--orange);
+    }
+
+    /* ── STRENGTHS ── */
+    .strengths { background: var(--gray); }
+
+    .strengths-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .strength-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,.06);
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .strength-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0,0,0,.1); }
+
+    .strength-icon {
+      font-size: 40px;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .strength-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; color: var(--dark); }
+    .strength-card p { font-size: 14px; color: #666; line-height: 1.65; }
+
+    /* ── HEPA ── */
+    .hepa {
+      background: var(--dark);
+      color: #fff;
+    }
+
+    .hepa-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hepa-text h2 { font-size: 32px; font-weight: 800; margin-bottom: 20px; color: #fff; }
+    .hepa-text p { font-size: 16px; color: rgba(255,255,255,.75); line-height: 1.75; margin-bottom: 16px; }
+
+    .hepa-stat {
+      background: rgba(229,90,28,.15);
+      border: 1px solid rgba(229,90,28,.4);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .hepa-stat .num { font-size: 52px; font-weight: 900; color: var(--orange); line-height: 1; }
+    .hepa-stat .label { font-size: 14px; color: rgba(255,255,255,.7); margin-top: 8px; }
+
+    /* ── FAQ ── */
+    .faq { background: #fff; }
+
+    .faq-list { max-width: 760px; }
+
+    .faq-item {
+      border-bottom: 1px solid #eee;
+      padding: 24px 0;
+    }
+
+    .faq-item:first-child { padding-top: 0; }
+
+    .faq-q {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 10px;
+      display: flex;
+      gap: 12px;
+    }
+
+    .faq-q::before {
+      content: '▸';
+      color: var(--orange);
+      flex-shrink: 0;
+    }
+
+    .faq-a { font-size: 15px; color: #555; line-height: 1.7; padding-left: 22px; }
+    .faq-price { color: var(--orange); font-weight: 700; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { background: var(--gray); }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .testimonial-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 4px 20px rgba(0,0,0,.06);
+      position: relative;
+    }
+
+    .testimonial-card::before {
+      content: '"';
+      font-size: 64px;
+      color: var(--orange);
+      opacity: .2;
+      position: absolute;
+      top: 12px;
+      left: 20px;
+      line-height: 1;
+      font-family: Georgia, serif;
+    }
+
+    .testimonial-text { font-size: 14px; color: #444; line-height: 1.75; margin-bottom: 20px; font-style: italic; }
+    .testimonial-name { font-weight: 700; font-size: 14px; color: var(--dark); }
+
+    .stars { color: var(--orange); font-size: 16px; margin-bottom: 8px; }
+
+    /* ── PARTNERS ── */
+    .partners {
+      background: #fff;
+      padding: 48px 24px;
+    }
+
+    .partners-title { text-align: center; font-size: 14px; color: #999; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 32px; }
+
+    .partners-logos {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .partner-logo {
+      font-size: 20px;
+      font-weight: 800;
+      color: #bbb;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+
+    .partner-logo:hover { color: #888; }
+
+    /* ── CONTACT ── */
+    .contact { background: var(--gray); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+    }
+
+    .contact-info h2 { font-size: 28px; font-weight: 800; margin-bottom: 24px; }
+
+    .contact-detail {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+
+    .contact-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+    .contact-label { font-size: 12px; color: #999; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; }
+    .contact-value { font-size: 15px; color: var(--dark); font-weight: 500; }
+    .contact-value a { color: var(--orange); text-decoration: none; }
+
+    .contact-form { background: #fff; border-radius: 12px; padding: 36px; box-shadow: 0 4px 20px rgba(0,0,0,.06); }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+    .form-group { margin-bottom: 16px; }
+
+    label { display: block; font-size: 13px; font-weight: 600; color: #444; margin-bottom: 6px; }
+
+    input, textarea, select {
+      width: 100%;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--dark);
+      transition: border .2s;
+      outline: none;
+    }
+
+    input:focus, textarea:focus { border-color: var(--orange); }
+
+    textarea { resize: vertical; min-height: 120px; }
+
+    .btn-submit {
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      font-family: inherit;
+      transition: background .2s;
+    }
+
+    .btn-submit:hover { background: var(--orange-dark); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,.6);
+      padding: 48px 24px 24px;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      margin-bottom: 24px;
+    }
+
+    .footer-logo img { height: 36px; margin-bottom: 16px; }
+    .footer-desc { font-size: 14px; line-height: 1.75; max-width: 300px; }
+
+    .footer-col h4 { color: #fff; font-size: 14px; font-weight: 700; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 1px; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a { color: rgba(255,255,255,.6); text-decoration: none; font-size: 14px; transition: color .2s; }
+    .footer-col ul li a:hover { color: var(--orange); }
+    .footer-col p { font-size: 14px; line-height: 1.75; }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .footer-bottom a { color: rgba(255,255,255,.4); text-decoration: none; }
+    .footer-bottom a:hover { color: var(--orange); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .strengths-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid, .hepa-inner, .contact-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .about-visual { height: 200px; }
+    }
+
+    @media (max-width: 600px) {
+      .strengths-grid { grid-template-columns: 1fr; }
+      nav a:not(.btn-nav) { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">
+      <img src="https://heitgolf.is/wp-content/uploads/2018/11/hg-logo-org-small-x1.png" alt="Heit gólf">
+    </a>
+    <nav>
+      <a href="#gogolfhiti">Gólfhiti</a>
+      <a href="#um-okkur">Um okkur</a>
+      <a href="#faq">Spurt &amp; svarað</a>
+      <a href="#contact">Samband</a>
+      <a href="#contact" class="btn-nav">Frítt tilboð</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-inner">
+    <h1>Við leggjum hita<br><span>…að fótum þér</span></h1>
+    <p>Gólfhiti í steypt gólf — án uppgraftarvinnu. Við fræsum rauf, leggjum lagnir og flotum yfir á einum degi.</p>
+    <a href="#contact" class="btn">Frítt tilboð →</a>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section class="about" id="gogolfhiti">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <h2>Hiti í gólf</h2>
+        <p>Heitgólf sérhæfir sig í að fræsa rauf í steypt gólf, leggja gólfhitalagnir, og flota yfir — þannig fá kúnnar heitgólf án þess að þurfa að rífa upp gólfið.</p>
+        <p>Við tengjum lagnirnar við hitakistuna og hendum betoni yfir. Lokafrágangur á hitakistunni þarfnast löggilds pípara — við getum ráðlagt þar.</p>
+        <p>Með nýjustu HEPA-síu tækni tryggjum við að nánast ekkert ryk kemur við verkið. Við höfum einstaka stöðu á íslenskum markaði með þessa tækni.</p>
+        <a href="#contact" class="btn" style="margin-top:8px;">Fáðu frítt tilboð</a>
+      </div>
+      <div class="about-visual">🔥</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STRENGTHS ── -->
+<section class="strengths" id="um-okkur">
+  <div class="container">
+    <h2 class="section-title">Hvað gerum við?</h2>
+    <p class="section-sub">Við fræsum, leggjum og flotum — allt á einum degi, með lágmarksryk og faglegum frágangi.</p>
+    <div class="strengths-grid">
+      <div class="strength-card">
+        <span class="strength-icon">🏆</span>
+        <h3>Vönduð vinnubrögð</h3>
+        <p>Við leggjum áherslu á gæði í hverju verki. Faglegur frágangur og hreinlæti er okkur í blóð.</p>
+      </div>
+      <div class="strength-card">
+        <span class="strength-icon">⚙️</span>
+        <h3>Nýjustu tækin</h3>
+        <p>Nýjustu fræsitækin með HEPA síu tryggja lágmark ryks. Einstök tækni á íslenskum markaði.</p>
+      </div>
+      <div class="strength-card">
+        <span class="strength-icon">✅</span>
+        <h3>Góður frágangur</h3>
+        <p>Við skilum af okkur hreinum vinnustað. Flotið er jafnt og vandlega unnið.</p>
+      </div>
+      <div class="strength-card">
+        <span class="strength-icon">⏱️</span>
+        <h3>Tímasparnaður</h3>
+        <p>Verkið klárast yfirleitt á einum degi. Engin löng bið — við komum, vinnum og förum.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HEPA ── -->
+<section class="hepa" style="padding: 80px 24px;">
+  <div class="container">
+    <div class="hepa-inner">
+      <div class="hepa-text">
+        <h2>HEPA síutækni — nánast enginn ryk</h2>
+        <p>Fræsitæki okkar eru búin HEPA síum sem hreinsa loftið á meðan við vinnum. Síurnar fjarlægja myglu- og sveppagrein úr ryki.</p>
+        <p>HEPA síurnar hindra 99,7% af öllum ögnum sem geta valdið einkennakast hjá astma- og ofnæmissjúklingum.</p>
+        <p>Við höfum einstaka stöðu á íslenskum markaði með þessa tækni — þú þarft ekki að hafa áhyggjur af ryki í heimili þínu.</p>
+      </div>
+      <div class="hepa-stat">
+        <div class="num">99,7%</div>
+        <div class="label">Ryksíun — HEPA filter fjarlægir nánast allt ryk við fræsun</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section class="faq" id="faq">
+  <div class="container">
+    <h2 class="section-title">Spurt og svarað</h2>
+    <p class="section-sub">Algengar spurningar um þjónustu okkar, verð og ferli.</p>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <div class="faq-q">Tengjið þið lagnirnar við hitakistuna?</div>
+        <div class="faq-a">Nei, til þess þarft þú löggildan pípara. Við leggjum lagnirnar og flotum yfir — lokafrágangur á hitakistunni er hjá pípara.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Kemur mikið ryk við fræsun?</div>
+        <div class="faq-a">Nei. HEPA filterinn tryggir að nánast ekkert ryk kemur við verkið. Við höfum einstaka stöðu á markaðnum með þessa tækni.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Hversu langan tíma tekur verkið?</div>
+        <div class="faq-a">Verkið klárast yfirleitt á einum degi. Við komum, fræsum, leggjum lagnirnar og flotum yfir — allt í einni ferð.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Hvað kostar fræsunin?</div>
+        <div class="faq-a">Fræsun kostar <span class="faq-price">5.000 kr/m² án vsk</span>. Í því er innifalið ferðakostnaður, vinnulaun, tæki og lagnirnar sjálfar.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Hvað kostar flot?</div>
+        <div class="faq-a">Flot kostar <span class="faq-price">2.900 kr/m² án vsk</span> auk efniskostnaðar. Við gefum verðtilboð út frá stærð og aðstæðum.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Leggjið þið lagnirnar sjálfir?</div>
+        <div class="faq-a">Já, við sjáum um lagnirnar og hitarásirnar, auk þess að flota yfir steypunni. Pípari sér um tengingu við hitakerfi.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section class="testimonials">
+  <div class="container">
+    <h2 class="section-title">Verkin tala</h2>
+    <p class="section-sub">Hvað segja viðskiptavinir okkar?</p>
+    <div class="testimonials-grid">
+
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Sko ef einhvern vantar heitar lagnir eða flot á gólf heima hjá sér, þá eru þessir fáránlega fljótir, góðir og hagstæðir. Mæli eindregið með."</p>
+        <div class="testimonial-name">Gísli Örn Garðarsson</div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Frábær þjónusta og sveigjanlegur tímarammi. 102 m² á efri hæð — óháð rafmagni húss. Mjög faglegir í samskiptum og framkvæmd."</p>
+        <div class="testimonial-name">Skúli Guðmundsson</div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Bestu þakkir fyrir frábæra þjónustu og fagleg vinnubrögð. Algjörlega hrein vinnuaðstaða — aldrei séð neitt ryk. Mæli eindregið með!"</p>
+        <div class="testimonial-name">Steindór Erlingsson</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── PARTNERS ── -->
+<section class="partners">
+  <div class="container">
+    <div class="partners-title">Við vinnum með leiðandi vörumerkjum</div>
+    <div class="partners-logos">
+      <div class="partner-logo">Danfoss</div>
+      <div class="partner-logo">Mercedes-Benz</div>
+      <div class="partner-logo">Caterpillar</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h2>Hafðu samband</h2>
+        <p style="color:#555; margin-bottom:32px; font-size:15px;">Fáðu frítt tilboð í dag. Við metum verkið og sendum þér verðtilboð fljótt og ókeypis.</p>
+
+        <div class="contact-detail">
+          <span class="contact-icon">📍</span>
+          <div>
+            <div class="contact-label">Heimilisfang</div>
+            <div class="contact-value">Turnahvarf 4, 203 Kópavogi</div>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <span class="contact-icon">📞</span>
+          <div>
+            <div class="contact-label">Sími</div>
+            <div class="contact-value">
+              <a href="tel:+3544308300">430 8300</a> · <a href="tel:+3548308300">830 8300</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <span class="contact-icon">✉️</span>
+          <div>
+            <div class="contact-label">Netfang</div>
+            <div class="contact-value"><a href="mailto:heitgolf@heitgolf.is">heitgolf@heitgolf.is</a></div>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <span class="contact-icon">🕐</span>
+          <div>
+            <div class="contact-label">Opnunartímar</div>
+            <div class="contact-value">Mán–Fös 9:00–19:00<br>Lokað um helgar</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <h3 style="font-size:20px; font-weight:700; margin-bottom:24px; color:var(--dark);">Frítt tilboð</h3>
+        <form>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nafn</label>
+              <input type="text" placeholder="Nafn þitt">
+            </div>
+            <div class="form-group">
+              <label>Netfang</label>
+              <input type="email" placeholder="netfang@dæmi.is">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Sími</label>
+              <input type="tel" placeholder="555-1234">
+            </div>
+            <div class="form-group">
+              <label>Fermetrar (m²)</label>
+              <input type="text" placeholder="t.d. 80 m²">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Efni í gólfi núna</label>
+            <input type="text" placeholder="t.d. parket, flísar, betonsteypt...">
+          </div>
+          <div class="form-group">
+            <label>Skilaboð</label>
+            <textarea placeholder="Segðu okkur frá verkefninu þínu..."></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Senda fyrirspurn →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <img src="https://heitgolf.is/wp-content/uploads/2018/11/hg-logo-org-white-x1.png" alt="Heit gólf" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+          <span style="display:none; color:#fff; font-size:22px; font-weight:900;">HEIT GÓLF</span>
+        </div>
+        <p class="footer-desc">Heit gólf ehf. sérhæfir sig í gólfhita án uppgraftarvinnu. Við fræsum, leggjum lagnir og flotum yfir — allt á einum degi.</p>
+        <div style="margin-top:20px;">
+          <a href="https://facebook.com" style="color:rgba(255,255,255,.5); font-size:13px;">Facebook →</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Flýtileiðir</h4>
+        <ul>
+          <li><a href="#gogolfhiti">Gólfhiti</a></li>
+          <li><a href="#um-okkur">Um okkur</a></li>
+          <li><a href="#faq">Spurt &amp; svarað</a></li>
+          <li><a href="#contact">Frítt tilboð</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Hafa samband</h4>
+        <p>Turnahvarf 4<br>203 Kópavogi<br><br>
+        kt. 450207-1600<br><br>
+        <a href="tel:+3544308300" style="color:var(--orange);">430 8300</a><br>
+        <a href="mailto:heitgolf@heitgolf.is" style="color:var(--orange);">heitgolf@heitgolf.is</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Heit gólf ehf. — Öll réttindi áskilin.</span>
+      <a href="#">Persónuvernd</a>
+    </div>
+  </div>
+</footer>
+
+
+<script type="module">
+  import Typebot from 'https://cdn.jsdelivr.net/npm/@typebot.io/js@0.3/dist/web.js'
+
+  Typebot.initBubble({
+    typebot: "my-typebot-fresu04",
+    theme: {
+      button: { backgroundColor: "#e85d04" }
+    },
+  });
+</script>
+
+</body>
+</html>
